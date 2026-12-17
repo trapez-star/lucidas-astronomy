@@ -868,7 +868,7 @@
         </div>
         <details class="kma-box glass-card">
           <summary>기상청 데이터 연결</summary>
-          <p>공공데이터포털에서 ‘기상청_단기예보 조회서비스’를 신청하고 받은 인증키를 넣어 주세요. 키는 이 브라우저에 저장되고, 날씨를 요청할 때 공공데이터포털로 보냅니다. <a href="https://www.data.go.kr/data/15084084/openapi.do" target="_blank" rel="noopener">인증키 신청하기</a></p>
+          <p>발급받은 인증키를 입력하면 기상청 단기예보를 불러올 수 있습니다. <a href="https://www.data.go.kr/data/15084084/openapi.do" target="_blank" rel="noopener">인증키 신청하기</a></p>
           <input id="kma-key" type="password" autocomplete="off" placeholder="인증키 붙여넣기" aria-label="기상청 인증키">
           <button id="kma-save" class="small-button" type="button">저장</button>
           <button id="kma-remove" class="small-button" type="button">삭제</button>
@@ -915,7 +915,7 @@
       <div class="page-intro">
         <p class="eyebrow">▤ OBSERVATION LOG</p>
         <h1>관측일지</h1>
-        <p>그날의 하늘, 장비, 느낌을 기록하세요. 이 단일 HTML 버전에서는 기록이 현재 브라우저에 안전하게 보관됩니다.</p>
+        <p>그날의 하늘, 장비, 느낌을 기록하세요.</p>
       </div>
       <div class="journal-layout">
         <form id="journal-form" class="journal-form glass-card">
@@ -931,7 +931,7 @@
           </div>
           <label class="photo-drop" for="photo-input" id="photo-drop">
             <strong>＋ 관측 사진 추가</strong>
-            <span>JPG · PNG · WEBP, 사진은 이 브라우저에 저장됩니다.</span>
+            <span>JPG · PNG · WEBP</span>
           </label>
           <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
           <button id="save-entry" class="primary-button wide" type="submit">관측일지 저장</button>
@@ -1399,10 +1399,9 @@ addEventListener(&quot;resize&quot;,rs);window.visualViewport?.addEventListener(
       <div class="community-layout">
         <form id="post-form" class="post-form glass-card">
           <h2>새 글 남기기</h2>
-          <p id="post-author-id" class="local-note" style="margin:0 0 14px">작성자 아이디: 로그인 후 자동 표시</p>
+          <p id="post-author-id" class="local-note" style="margin:0 0 14px"></p>
           <label><span>메시지</span><textarea name="message" rows="6" maxlength="500" required placeholder="오늘 무엇을 관측했나요?"></textarea></label>
           <button class="primary-button wide" type="submit">게시글 등록</button>
-          <p class="local-note">로그인한 사용자는 게시글을 작성할 수 있으며, 글은 Firebase 게시판에 공유됩니다.</p>
         </form>
         <div id="post-list" class="post-list glass-card"></div>
       </div>
@@ -1445,7 +1444,7 @@ addEventListener(&quot;resize&quot;,rs);window.visualViewport?.addEventListener(
     <span id="tutorial-step"></span>
     <h2 id="tutorial-title"></h2>
     <p id="tutorial-description"></p>
-    <p style="font-size:12px">이 파일은 브라우저 저장 방식입니다. Firebase 연결 및 기기 간 동기화는 아직 포함되지 않았습니다.</p>
+     
     <div class="tutorial-actions">
       <button id="tutorial-skip" class="small-button" type="button">건너뛰기</button>
       <button id="tutorial-back" class="small-button" type="button">이전</button>
@@ -1464,7 +1463,7 @@ addEventListener(&quot;resize&quot;,rs);window.visualViewport?.addEventListener(
         ["오늘의 하늘 확인하기", "날씨는 인터넷에 연결되어 있을 때 Open-Meteo에서 불러옵니다. 기상청 인증키를 연결하면 국내에서는 기상청 자료를 함께 씁니다. 현재 위치 버튼을 누르면 위치 권한을 요청합니다. 위도와 경도를 직접 입력할 수도 있습니다. 관측 점수는 참고용이고 달 밝기는 근사값입니다."],
         ["관측일지와 사진 남기기", "관측일지에서 날짜, 장소, 대상, 장비와 메모를 입력해 저장하세요. 사진을 첨부하면 갤러리에도 표시됩니다."],
         ["메시에 도장깨기", "관측 대상에 M13처럼 메시에 번호를 적으면 해당 천체가 완료로 표시됩니다. 메시에 카드의 관측일지 작성 버튼으로 기록을 시작할 수도 있어요."],
-        ["Firebase 계정으로 기록 동기화", "이메일과 비밀번호로 로그인하면 관측일지는 계정별로 Firebase에 저장되고 게시판 글은 모든 로그인 사용자에게 공유됩니다. 사진은 현재 기기에만 저장됩니다. 안내는 상단 ? 버튼에서 다시 열 수 있습니다."]
+        ["계정으로 시작하기", "로그인하면 관측일지를 기록하고 커뮤니티 게시판을 이용할 수 있습니다. 안내는 상단 ? 버튼에서 다시 열 수 있습니다."]
       ];
       var tutorialIndex = 0;
       var tutorialDialog = document.getElementById("tutorial");
@@ -1525,7 +1524,7 @@ addEventListener(&quot;resize&quot;,rs);window.visualViewport?.addEventListener(
       }
       function saveEntries() {
         localStorage.setItem(STORAGE_ENTRIES, JSON.stringify(entries));
-        if (cloud && firebaseUser) cloud.replaceEntries(entries).catch(function (e) { console.error(e); showToast("클라우드 저장 실패: " + e.message); });
+        if (cloud && firebaseUser) cloud.replaceEntries(entries).catch(function (e) { console.error(e); showToast("기록을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요."); });
       }
       function savePosts() { /* 게시판은 Firebase Firestore에만 저장 */ }
       function uid() {
@@ -2014,7 +2013,7 @@ addEventListener(&quot;resize&quot;,rs);window.visualViewport?.addEventListener(
           selectedPhoto = null;
           photoPreviewUrl = "";
           byId("photo-input").value = "";
-          byId("photo-drop").innerHTML = "<strong>＋ 관측 사진 추가</strong><span>JPG · PNG · WEBP, 사진은 이 브라우저에 저장됩니다.</span>";
+          byId("photo-drop").innerHTML = "<strong>＋ 관측 사진 추가</strong><span>JPG · PNG · WEBP</span>";
           await renderEntries();
           renderMessier();
       byId("observed-at").value = localInputValue();
@@ -2024,7 +2023,7 @@ addEventListener(&quot;resize&quot;,rs);window.visualViewport?.addEventListener(
           selectedPhoto = null;
           photoPreviewUrl = "";
           byId("photo-input").value = "";
-          byId("photo-drop").innerHTML = "<strong>＋ 관측 사진 추가</strong><span>JPG · PNG · WEBP, 사진은 이 브라우저에 저장됩니다.</span>";
+          byId("photo-drop").innerHTML = "<strong>＋ 관측 사진 추가</strong><span>JPG · PNG · WEBP</span>";
           await renderEntries();
           renderMessier();
           } catch (error) {
@@ -2071,11 +2070,11 @@ function refreshAuthUI(user) {
   byId("firebase-guest-actions").style.display = user ? "none" : "flex";
   byId("firebase-user-actions").style.display = user ? "flex" : "none";
   byId("firebase-auth-status").textContent = user
-    ? ((user.displayName ? user.displayName + " · " : "") + user.email + " · 로그인됨 · 클라우드 동기화 사용 중")
-    : "이메일과 비밀번호로 로그인하거나 새 계정을 만드세요.";
+    ? ((user.displayName ? user.displayName + " · " : "") + user.email)
+    : "";
   byId("post-author-id").textContent = user
-    ? "작성자 아이디: " + (user.displayName || "아이디 미설정")
-    : "작성자 아이디: 로그인 후 자동 표시";
+    ? "아이디: " + (user.displayName || "미설정")
+    : "";
   if (user && authDialog.open) authDialog.close();
 }
 byId("firebase-account").addEventListener("click", function () { openAuth("login"); });
@@ -2146,11 +2145,11 @@ if (cloud) {
       posts = await cloud.loadPosts();
       localStorage.setItem(STORAGE_ENTRIES, JSON.stringify(entries));
       await renderEntries(); renderMessier(); renderPosts();
-    } catch (e) { console.error(e); authMessage("클라우드 동기화 오류: " + e.message, true); }
+    } catch (e) { console.error(e); authMessage("데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.", true); }
   });
 } else {
   byId("firebase-guest-actions").style.display = "none";
-  byId("firebase-account").textContent = "Firebase 오류";
+  byId("firebase-account").textContent = "연결 오류";
 }
 
 byId("tutorial").addEventListener("close", function () {
@@ -2217,9 +2216,9 @@ byId("tutorial").addEventListener("close", function () {
           posts.unshift(newPost);
           form.reset();
           renderPosts();
-          showToast("게시글을 Firebase에 등록했습니다.");
+          showToast("게시글을 등록했습니다.");
         } catch (e) {
-          authMessage("게시글 Firebase 저장 실패: " + e.message, true);
+          authMessage("게시글을 등록하지 못했습니다. 잠시 후 다시 시도해 주세요.", true);
         } finally {
           submitButton.disabled = false;
         }
